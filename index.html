@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mattemysteriet – fra 1. til 3. trinn</title>
+<style>
+:root{--green:#155b43;--red:#a52e3b;--gold:#f0c45b;--cream:#fff8e9;--ink:#26372f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e7f2e9,#fff8e9);font-family:Arial,sans-serif;color:var(--ink)}
+main{width:min(850px,94%);margin:auto;padding:20px 0 40px}header{text-align:center;padding:10px 8px 18px}
+.kicker{display:inline-block;background:#dceee1;color:var(--green);padding:7px 14px;border-radius:25px;font-weight:bold}
+h1{font-size:clamp(2rem,7vw,3rem);color:var(--red);margin:12px 0 8px}header p{max-width:690px;margin:auto;line-height:1.5}
+.card{background:white;border:2px solid #e4e2d5;border-radius:22px;padding:clamp(17px,4vw,28px);margin:14px 0;box-shadow:0 9px 24px #234b3010}
+h2{color:var(--green);margin-top:0}.introgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.topic{background:#f3f9f3;border:1px solid #dce9dc;border-radius:16px;padding:15px;line-height:1.48}.topic:nth-child(even){background:#fff8ed;border-color:#f0dfbd}
+.topic b{color:var(--green)}.topic .emoji{font-size:1.8rem}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;color:#597166;font-weight:bold}
+.pill{background:#edf4ee;border-radius:25px;padding:7px 12px}
+.track{height:10px;background:#e9eee9;border-radius:20px;overflow:hidden;margin:14px 0 22px}.fill{height:100%;width:0;background:var(--green);transition:width .2s}
+.task{background:var(--cream);border:1px solid #efdfb9;border-radius:18px;padding:clamp(18px,4vw,26px);text-align:center}
+.category{font-weight:bold;color:var(--green);font-size:.9rem;letter-spacing:.04em}
+.question{font-size:clamp(1.25rem,4.8vw,1.75rem);font-weight:800;line-height:1.4;margin:14px 0}
+.options{display:grid;grid-template-columns:1fr;gap:10px;max-width:600px;margin:18px auto 5px}
+.option{border:2px solid #d8e4d9;background:#f8fbf8;border-radius:14px;padding:14px 10px;font-size:1.15rem;font-weight:800;color:var(--green);cursor:pointer;min-height:56px}
+.option:disabled{cursor:default}.option.good{background:#e0f3e3;border-color:#4b9b61;color:#175c30}.option.bad{background:#fff0ed;border-color:#d17b70;color:#94362e}
+.feedback{min-height:55px;text-align:center;font-weight:bold;line-height:1.45;margin:14px 0 0}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+button{font:inherit}.action{border:0;border-radius:25px;padding:12px 21px;font-weight:bold;cursor:pointer}
+.primary{background:var(--gold);color:#49370e}.secondary{background:#e8f0e9;color:var(--green)}
+.hidden{display:none!important}.finish{text-align:center;background:var(--cream);border:2px dashed var(--gold);border-radius:18px;padding:22px;line-height:1.5}
+.big{font-size:3.4rem}.note{font-size:.92rem;color:#607368;line-height:1.45}footer{text-align:center;color:#607368;font-size:.9rem;margin-top:18px}
+@media(min-width:580px){.options{grid-template-columns:repeat(2,1fr)}}@media(max-width:550px){.introgrid{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><div class="kicker">🧠 TENK • UTFORSK • LØS</div><h1>Mattemysteriet</h1>
+<p>Et matteeventyr med oppgaver fra tall, regning, former, måling og mønster. Klarer du å samle alle stjernene?</p></header>
+<section class="card" id="intro">
+<h2>Velkommen til matteeventyret!</h2>
+<p>Her får du øve på mange ulike deler av matematikken. Les oppgaven nøye, tenk deg om og velg svaret. Du får en forklaring når du svarer riktig.</p>
+<div class="introgrid">
+<div class="topic"><div class="emoji">🔢</div><b>Tall og regning</b><br>Tiere og enere, tallrekker, partall, oddetall, addisjon og subtraksjon.</div>
+<div class="topic"><div class="emoji">✖️</div><b>Ganging og deling</b><br>Like grupper, telling med hopp og enkel deling i praktiske situasjoner.</div>
+<div class="topic"><div class="emoji">⚖️</div><b>Sammenligne</b><br>Større enn, mindre enn, likhet og balanse.</div>
+<div class="topic"><div class="emoji">🔺</div><b>Former og mønster</b><br>Geometriske figurer, egenskaper og mønstre som gjentar seg.</div>
+<div class="topic"><div class="emoji">📏</div><b>Måling og tid</b><br>Lengde, masse, klokke og kalender.</div>
+<div class="topic"><div class="emoji">🧭</div><b>Instruksjoner</b><br>Følg trinn, finn plasseringer og bruk regler i spill.</div>
+</div>
+<p class="note">Spillet har 34 oppgaver. Rekkefølgen blandes hver gang du starter på nytt.</p>
+<div class="row"><button class="action primary" id="start">Start matteeventyret →</button></div>
+</section>
+<section class="card hidden" id="game">
+<div class="top"><span id="counter">Oppgave 1 av 34</span><span class="pill" id="score">⭐ 0 riktige</span></div>
+<div class="track"><div class="fill" id="bar"></div></div>
+<div class="task"><div class="category" id="category"></div><div class="question" id="question"></div><div class="options" id="options"></div></div>
+<div class="feedback" id="feedback" aria-live="polite">Velg svaret du tror er riktig.</div>
+<div class="row"><button class="action primary hidden" id="next">Neste oppgave →</button></div>
+</section>
+<section class="card hidden" id="finish"><div class="finish">
+<div class="big">🏆🌟🎉</div><h2>Du klarte matteeventyret!</h2><p id="result"></p>
+<p>Husk: Det viktigste er å prøve, tenke og finne ut hvordan du kan løse oppgaven.</p>
+<button class="action primary" id="again">Spill på nytt ↻</button>
+</div></section>
+<footer>Ta deg tid. Du kan prøve igjen hvis du svarer feil. ❤️</footer></main>
+<script>
+const QUESTIONS=[["Hvilket tall er 4 tiere og 7 enere?", ["47", "74", "407"], "47", "4 tiere er 40, og 7 enere er 7. 40 + 7 = 47.", "Tall og posisjonssystem"], ["Hvilket tall kommer rett før 300?", ["299", "301", "290"], "299", "Tallet rett før 300 er 299.", "Tall og posisjonssystem"], ["Hva er 10 mer enn 58?", ["68", "59", "48"], "68", "Når vi legger til én tier, blir 58 til 68.", "Tall og posisjonssystem"], ["Hvilket tall er størst?", ["206", "260", "126"], "260", "260 er størst: det har 2 hundrere og 6 tiere.", "Tall og posisjonssystem"], ["Hvilken tallrekke teller baklengs med 5?", ["35, 30, 25, 20", "35, 31, 27, 23", "5, 10, 15, 20"], "35, 30, 25, 20", "Vi trekker fra 5 hver gang.", "Telling og mønster"], ["Er 48 et partall eller oddetall?", ["Partall", "Oddetall"], "Partall", "48 kan deles i to like store grupper: 24 og 24.", "Partall og oddetall"], ["Hvilket tall er et oddetall?", ["37", "42", "60"], "37", "37 kan ikke deles i to like hele grupper. Det er et oddetall.", "Partall og oddetall"], ["Hva mangler? 12, 15, 18, __, 24", ["21", "20", "22"], "21", "Tallene øker med 3 hver gang.", "Telling og mønster"], ["Hva er 36 + 27?", ["63", "53", "613"], "63", "36 + 20 = 56, og 56 + 7 = 63.", "Addisjon"], ["Hva er 82 − 30?", ["52", "62", "55"], "52", "82 minus 3 tiere er 52.", "Subtraksjon"], ["Du har 45 klinkekuler og gir bort 18. Hvor mange har du igjen?", ["27", "33", "37"], "27", "45 − 10 = 35, og 35 − 8 = 27.", "Problemløsing"], ["Hvilket regnestykke gir samme svar som 8 + 5?", ["5 + 8", "8 − 5", "8 + 4"], "5 + 8", "Når vi bytter plass på leddene i addisjon, blir summen den samme.", "Hoderegning"], ["Du har 29 kroner. Hvor mye mangler du til 50 kroner?", ["21 kr", "31 kr", "19 kr"], "21 kr", "Fra 29 til 30 er 1, og fra 30 til 50 er 20. Til sammen 21.", "Problemløsing"], ["Hvilket svar er mest rimelig for 39 + 22?", ["Omtrent 60", "Omtrent 20", "Omtrent 100"], "Omtrent 60", "39 er nesten 40 og 22 er nesten 20. 40 + 20 = 60.", "Overslag"], ["Det står 4 poser med 3 epler i hver. Hvor mange epler er det?", ["12", "7", "9"], "12", "4 grupper med 3 er 3 + 3 + 3 + 3 = 12.", "Multiplikasjon"], ["Hva er 5 + 5 + 5 + 5 det samme som?", ["4 × 5", "5 × 5", "4 + 5"], "4 × 5", "Fire grupper med fem kan skrives 4 × 5.", "Multiplikasjon"], ["Tell med 2: 2, 4, 6, 8, __", ["10", "9", "12"], "10", "Vi legger til 2 hver gang.", "Multiplikasjon ved telling"], ["18 kjeks deles likt mellom 3 barn. Hvor mange får hvert barn?", ["6", "5", "9"], "6", "18 delt i 3 like grupper blir 6 i hver gruppe.", "Deling"], ["Det er 20 blomster. De settes i buketter med 5 i hver. Hvor mange buketter blir det?", ["4", "5", "15"], "4", "20 delt i grupper på 5 gir 4 buketter.", "Deling"], ["Hvilket tegn gjør setningen riktig? 34 __ 43", ["<", ">", "="], "<", "34 er mindre enn 43. Derfor bruker vi tegnet <.", "Likhet og ulikhet"], ["Hvilket tegn passer? 7 + 5 __ 15 − 3", ["=", "<", ">"], "=", "7 + 5 = 12 og 15 − 3 = 12. Begge sider er like.", "Likhet og ulikhet"], ["En vekt er i balanse. På venstre side ligger 5 klosser. Hvor mange like klosser må ligge på høyre side?", ["5", "4", "6"], "5", "Balanse betyr at begge sidene veier like mye.", "Likevekt og balanse"], ["Hvilken figur har 3 sider og 3 hjørner?", ["Trekant", "Kvadrat", "Sirkel"], "Trekant", "En trekant har tre sider og tre hjørner.", "Geometri"], ["Hvilken figur har 4 like lange sider og 4 rette hjørner?", ["Kvadrat", "Rektangel", "Trekant"], "Kvadrat", "Et kvadrat har fire like lange sider og fire rette vinkler.", "Geometri"], ["Hvilken av disse er en tredimensjonal figur?", ["Kule", "Sirkel", "Trekant"], "Kule", "En kule har volum og kan rulles. En sirkel og trekant er flate figurer.", "Geometri"], ["Hva passer best å måle lengden på en blyant med?", ["Centimeter", "Kilogram", "Liter"], "Centimeter", "Centimeter (cm) brukes til å måle lengde.", "Måling"], ["Hva er tyngst?", ["1 kg", "500 g", "De veier like mye"], "1 kg", "1 kilogram er 1000 gram, altså mer enn 500 gram.", "Måling"], ["Klokka er 08.30. Hva er klokka om én time?", ["09.30", "08.31", "10.30"], "09.30", "Én time etter 08.30 er 09.30.", "Tid"], ["I dag er tirsdag. Hvilken dag er det om tre dager?", ["Fredag", "Torsdag", "Lørdag"], "Fredag", "Onsdag er én dag, torsdag to, fredag tre.", "Kalender"], ["En bok er 20 cm lang. En blyant er 15 cm lang. Hvor mye lengre er boka?", ["5 cm", "35 cm", "10 cm"], "5 cm", "20 − 15 = 5 cm.", "Måling"], ["På et rutenett går du 2 ruter til høyre og 1 rute opp. Hvilken bevegelse gjør du først?", ["2 ruter til høyre", "1 rute opp", "2 ruter ned"], "2 ruter til høyre", "Følg instruksjonen i riktig rekkefølge: først høyre, så opp.", "Koordinater og instruksjoner"], ["Et mønster er rød, blå, blå, rød, blå, blå ... Hva kommer etter?", ["Rød", "Blå", "Grønn"], "Rød", "Mønsteret gjentar rød, blå, blå.", "Mønster"], ["Følg regelen: Start på 3. Legg til 4. Hva får du?", ["7", "6", "12"], "7", "3 + 4 = 7. En regel eller instruksjon må følges trinn for trinn.", "Regler og instruksjoner"], ["Hvilket uttrykk passer til: 3 poser med 4 boller i hver?", ["3 × 4", "3 + 4", "4 − 3"], "3 × 4", "Tre like grupper med fire kan uttrykkes som 3 × 4.", "Modellering"]];let deck=[],i=0,score=0,locked=false;const $=id=>document.getElementById(id);
+function shuffle(a){let b=[...a];for(let n=b.length-1;n>0;n--){let j=Math.floor(Math.random()*(n+1));[b[n],b[j]]=[b[j],b[n]]}return b}
+function start(){deck=shuffle(QUESTIONS);i=0;score=0;$("intro").classList.add("hidden");$("finish").classList.add("hidden");$("game").classList.remove("hidden");render()}
+function render(){locked=false;let q=deck[i];$("counter").textContent=`Oppgave ${i+1} av ${deck.length}`;$("score").textContent=`⭐ ${score} riktige`;$("bar").style.width=`${i/deck.length*100}%`;$("category").textContent=q[4].toUpperCase();$("question").textContent=q[0];$("feedback").textContent="Les nøye og velg svaret du tror er riktig.";$("next").classList.add("hidden");$("options").innerHTML="";
+shuffle(q[1]).forEach(answer=>{let b=document.createElement("button");b.className="option";b.textContent=answer;b.onclick=()=>choose(b,answer,q);$("options").appendChild(b)})}
+function choose(btn,answer,q){if(locked)return;if(answer===q[2]){locked=true;score++;$("score").textContent=`⭐ ${score} riktige`;[...$("options").children].forEach(b=>{b.disabled=true;if(b.textContent===q[2])b.classList.add("good")});$("feedback").textContent="Helt riktig! 🌟 "+q[3];$("next").textContent=i===deck.length-1?"Se resultatet 🏆":"Neste oppgave →";$("next").classList.remove("hidden")}else{btn.disabled=true;btn.classList.add("bad");$("feedback").textContent="Ikke helt. Prøv igjen! Tenk på hva oppgaven spør om."}}
+$("start").onclick=start;$("next").onclick=()=>{if(i<deck.length-1){i++;render()}else{$("game").classList.add("hidden");$("finish").classList.remove("hidden");$("result").textContent=`Du fikk ${score} av ${deck.length} riktige svar. Du har prøvd oppgaver fra mange deler av matematikken!`}};$("again").onclick=()=>{$("finish").classList.add("hidden");$("intro").classList.remove("hidden")};
+</script></body></html>
